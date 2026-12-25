@@ -4,7 +4,7 @@ import HomeGrid from "@/components/HomeGrid";
 import Portfolio from "@/components/Portfolio";
 import { PROJECTS } from "@/lib/data";
 import { creativeWorkJsonLd, personJsonLd, webSiteJsonLd, workItemListJsonLd } from "@/lib/structured-data";
-import { projectPath, siteConfig } from "@/lib/site";
+import { absoluteUrl, projectPath, siteConfig } from "@/lib/site";
 
 type PageProps = {
   params: Promise<{ segments?: string[] }>;
@@ -25,11 +25,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { segments } = await params;
   const project = resolveProject(segments);
   const base = siteConfig.url.replace(/\/$/, "");
+  const ogThumb = absoluteUrl("/img/thumb.jpg");
 
   if (project) {
     const path = projectPath(project.id);
     const title = `${project.name} — ${project.kind}`;
-    const image = `/img/${project.hero || project.cover}.webp`;
+    const image = absoluteUrl(`/img/${project.hero || project.cover}.webp`);
     return {
       title: { absolute: title },
       description: project.line,
@@ -60,13 +61,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: siteConfig.description,
       type: "website",
       url: base,
-      images: [{ url: "/img/thumb.jpg", width: 2400, height: 826, alt: siteConfig.name }],
+      images: [
+        { url: ogThumb, width: 2400, height: 826, alt: siteConfig.title, type: "image/jpeg" },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: siteConfig.title,
       description: siteConfig.description,
-      images: ["/img/thumb.jpg"],
+      images: [ogThumb],
     },
   };
 }
