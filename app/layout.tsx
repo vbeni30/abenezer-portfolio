@@ -1,27 +1,42 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Host_Grotesk, Noto_Sans_Ethiopic } from "next/font/google";
+import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
   variable: "--font-host-grotesk",
   display: "swap",
+  weight: ["400", "500", "600"],
 });
 
 const notoEthiopic = Noto_Sans_Ethiopic({
   subsets: ["ethiopic"],
   variable: "--font-noto-ethiopic",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
+const siteUrl = siteConfig.url.replace(/\/$/, "");
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "Abenezer Demissew, graphic designer",
-  description:
-    "Abenezer Demissew is a graphic designer in Addis Ababa working on brand identity, packaging, posters and websites.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+  formatDetection: { telephone: true, email: true },
+  category: "design",
+  keywords: [...siteConfig.keywords],
   openGraph: {
-    title: "Abenezer Demissew, graphic designer",
-    images: ["/img/thumb.jpg"],
+    siteName: siteConfig.name,
+    locale: "en_US",
+    type: "website",
   },
   icons: {
     icon: {
@@ -30,17 +45,11 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Abenezer Demissew",
-  jobTitle: "Graphic designer",
-  telephone: "+251930905014",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Addis Ababa",
-    addressCountry: "ET",
-  },
+export const viewport: Viewport = {
+  themeColor: "#EDEDEB",
+  colorScheme: "light",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -50,13 +59,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${hostGrotesk.variable} ${notoEthiopic.variable}`}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        {children}
-      </body>
+      <body className={`${hostGrotesk.variable} ${notoEthiopic.variable}`}>{children}</body>
     </html>
   );
 }

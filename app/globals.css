@@ -5,3 +5,15 @@
   --sans: var(--font-host-grotesk), system-ui, -apple-system, sans-serif;
   --eth: var(--font-noto-ethiopic), var(--sans);
 }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

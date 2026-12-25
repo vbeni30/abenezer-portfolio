@@ -11,6 +11,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+Set `NEXT_PUBLIC_SITE_URL` to your production URL (for canonical URLs, Open Graph, `sitemap.xml`, and JSON-LD).
+
 ## Build
 
 ```bash
