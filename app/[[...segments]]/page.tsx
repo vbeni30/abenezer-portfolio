@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { segments } = await params;
   const project = resolveProject(segments);
   const base = siteConfig.url.replace(/\/$/, "");
-  const ogThumb = absoluteUrl("/img/thumb.jpg");
+  const og = siteConfig.ogImage;
+  const ogImageUrl = absoluteUrl(og.path);
 
   if (project) {
     const path = projectPath(project.id);
@@ -62,14 +63,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "website",
       url: base,
       images: [
-        { url: ogThumb, width: 2400, height: 826, alt: siteConfig.title, type: "image/jpeg" },
+        {
+          url: ogImageUrl,
+          width: og.width,
+          height: og.height,
+          alt: og.alt,
+          type: "image/jpeg",
+        },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title: siteConfig.title,
       description: siteConfig.description,
-      images: [ogThumb],
+      images: [ogImageUrl],
     },
   };
 }

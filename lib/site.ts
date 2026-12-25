@@ -36,6 +36,12 @@ export const siteConfig = {
     "portfolio",
     "Abenezer Demissew",
   ],
+  ogImage: {
+    path: "/img/og.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Abenezer Demissew logo and name on black",
+  },
 } as const;
 
 export function projectPath(id: string) {
