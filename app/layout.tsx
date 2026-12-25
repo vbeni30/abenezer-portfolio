@@ -1,21 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Host_Grotesk, Noto_Sans_Ethiopic } from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
-
-const hostGrotesk = Host_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-host-grotesk",
-  display: "swap",
-  weight: ["400", "500", "600"],
-});
-
-const notoEthiopic = Noto_Sans_Ethiopic({
-  subsets: ["ethiopic"],
-  variable: "--font-noto-ethiopic",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
 
 const siteUrl = siteConfig.url.replace(/\/$/, "");
 
@@ -52,6 +37,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const fontStylesheet =
+  "https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -59,7 +47,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${hostGrotesk.variable} ${notoEthiopic.variable}`}>{children}</body>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href={fontStylesheet} rel="stylesheet" />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

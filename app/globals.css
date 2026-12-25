@@ -2,8 +2,8 @@
 @import "./styles/site.css";
 
 :root {
-  --sans: var(--font-host-grotesk), system-ui, -apple-system, sans-serif;
-  --eth: var(--font-noto-ethiopic), var(--sans);
+  --sans: "Host Grotesk", system-ui, -apple-system, sans-serif;
+  --eth: "Noto Sans Ethiopic", var(--sans);
 }
 
 .sr-only {
