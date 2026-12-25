@@ -1,0 +1,7 @@
+@import "./styles/stardom.css";
+@import "./styles/site.css";
+
+:root {
+  --sans: var(--font-host-grotesk), system-ui, -apple-system, sans-serif;
+  --eth: var(--font-noto-ethiopic), var(--sans);
+}
