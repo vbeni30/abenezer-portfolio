@@ -40,7 +40,6 @@ export default function Portfolio({ homeGrid }: { homeGrid?: ReactNode }) {
       </a>
 
       <header className="bar">
-        <span className="name">{siteConfig.name}</span>
         <p className="role">{siteConfig.role}</p>
         <p className="time" id="time" aria-label="Current local time" />
         <nav className="nav" aria-label="Main">

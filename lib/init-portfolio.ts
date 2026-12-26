@@ -31,6 +31,7 @@ export async function initPortfolio(): Promise<() => void> {
     lenis = new Lenis({ duration: 1.05 });
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
+    window.addEventListener('load', () => lenis.resize(), { once: true });
   };
   if (!reduce) {
     const boot = () => bootLenis();
