@@ -126,7 +126,7 @@ export async function initPortfolio(): Promise<() => void> {
 
 
   // ---------- footer wordmark: the dot of the i comes loose, follows the pointer and springs home ----------
-  const wm = $('.wordmark'), tt = wm && $('.tt', wm);
+  const wm = $('.foot-mark .wordmark'), tt = wm && $('.tt', wm);
   if (wm && tt && !reduce) {
     const chs = $$('.ch', wm);
     let fs = 0, run = false, on = 0, follow = false, px = 0, py = 0, vx = 0, vy = 0, tx = 0, ty = 0, hx = 0, hy = 0, cs = [];

@@ -115,7 +115,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cols li{font-size:15px;line-height:1.55}
 
 /* Footer */
-.foot{background:var(--ink);color:var(--bg);padding:14px var(--m) 0;position:relative;z-index:2;overflow:clip}
+.foot{background:var(--ink);color:var(--bg);padding:14px var(--m) 0;position:relative;z-index:2;overflow-x:clip}
+.foot-mark{overflow:hidden;padding-bottom:.12em}
 .foot-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:start;padding-bottom:clamp(60px,10vw,140px)}
 .foot .label{grid-column:1/4}
 .foot-mail{grid-column:4/10;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px}
@@ -126,7 +127,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .copied{font-size:13.5px;min-width:6ch}
 .foot-links{grid-column:10/13;justify-self:end;text-align:right;line-height:1.7}
 .wordmark{font-size:clamp(40px,9.3vw,180px);letter-spacing:-.055em;line-height:.8;font-weight:600;white-space:nowrap;margin:0 0 0 -.04em}
-.foot-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;padding-bottom:18px;font-size:13px;color:rgba(237,237,235,.72)}
+.foot-bot{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:clamp(14px,2vw,28px);padding-bottom:18px;font-size:13px;line-height:1.35;color:rgba(237,237,235,.72)}
 .foot .ul{background-image:linear-gradient(currentColor,currentColor)}
 
 /* Case page */
@@ -230,7 +231,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mail{letter-spacing:-.01em}
 @media (max-width:820px){.logo .mk{height:32px}}
 
-.wordmark{font-size:calc((100vw - 2 * var(--m)) / 2.56);white-space:nowrap;letter-spacing:-.04em;line-height:.72;margin-bottom:-.06em}
+.wordmark{font-size:calc((100vw - 2 * var(--m)) / 2.56);white-space:nowrap;letter-spacing:-.04em;line-height:.78;margin:0}
 @media (max-width:820px){.wordmark{font-size:calc((100vw - 2 * var(--m)) / 2.56);white-space:nowrap}}
 
 .c-head .back{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);padding:6px 0}

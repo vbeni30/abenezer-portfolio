@@ -204,15 +204,17 @@ export default function Portfolio({ homeGrid }: { homeGrid?: ReactNode }) {
             </li>
           </ul>
         </div>
-        <p className="wordmark" aria-hidden="true">
-          <span className="ch">v</span>
-          <span className="ch">b</span>
-          <span className="ch">e</span>
-          <span className="ch">n</span>
-          <span className="ch ci">
-            ı<i className="tt" />
-          </span>
-        </p>
+        <div className="foot-mark">
+          <p className="wordmark" aria-hidden="true">
+            <span className="ch">v</span>
+            <span className="ch">b</span>
+            <span className="ch">e</span>
+            <span className="ch">n</span>
+            <span className="ch ci">
+              ı<i className="tt" />
+            </span>
+          </p>
+        </div>
         <div className="foot-bot">
           <span>© 2026 Abenezer Demissew</span>
           <a className="tel" href="tel:+251930905014">
